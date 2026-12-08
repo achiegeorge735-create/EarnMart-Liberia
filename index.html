@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b72">
+  <title>EarnMart Liberia</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">🛍️</span><span>EarnMart <small>LIBERIA</small></span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+    <nav id="nav">
+      <button class="nav-link active" data-page="dashboard">Dashboard</button>
+      <button class="nav-link" data-page="products">Products</button>
+      <button class="nav-link" data-page="tasks">Daily task</button>
+      <button class="nav-link" data-page="wallet">Wallet</button>
+      <button class="nav-link" data-page="admin">Admin demo</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">WELCOME TO EARNMART LIBERIA</p>
+        <h1>Shop smart. Sell real products.</h1>
+        <p class="hero-copy">A simple product marketplace and sales-tracking prototype.</p>
+      </div>
+      <div class="hero-mark">EM</div>
+    </section>
+
+    <section id="dashboard" class="page active">
+      <div class="section-head"><div><p class="eyebrow">YOUR OVERVIEW</p><h2>Dashboard</h2></div><span class="pill neutral">Demo mode</span></div>
+      <div class="stats">
+        <article class="stat-card"><span>Account level</span><strong id="levelLabel">Level 1</strong><small id="levelRange">500–1,400 LRD range</small></article>
+        <article class="stat-card"><span>Verified sales</span><strong id="salesCount">0</strong><small>Confirmed orders</small></article>
+        <article class="stat-card"><span>Commission earned</span><strong id="commissionTotal">0 LRD</strong><small>Demo ledger only</small></article>
+      </div>
+      <div class="panel task-panel">
+        <div><p class="eyebrow">TODAY'S PRODUCT</p><h3>Wireless Bluetooth Headphones</h3><p>Review the product, then submit a real customer sale for administrator verification.</p><button class="primary" data-go="tasks">Open daily task</button></div>
+        <div class="product-art">🎧</div>
+      </div>
+      <div class="notice"><strong>Important:</strong> A product click is not a sale. Commission can only be recorded after a genuine order is completed and verified. No deposits or withdrawals are processed in this prototype.</div>
+    </section>
+
+    <section id="products" class="page">
+      <div class="section-head"><div><p class="eyebrow">CATALOGUE</p><h2>Available products</h2></div></div>
+      <div class="product-grid">
+        <article class="product-card"><div class="product-art large">🎧</div><div class="product-info"><span class="category">ELECTRONICS</span><h3>Bluetooth Headphones</h3><p>Wireless headphones for everyday listening.</p><strong>2,500 LRD</strong><button class="secondary" data-go="tasks">View task</button></div></article>
+        <article class="product-card"><div class="product-art large">⌚</div><div class="product-info"><span class="category">ACCESSORIES</span><h3>Digital Watch</h3><p>Everyday digital watch with a clear display.</p><strong>1,800 LRD</strong><button class="secondary" data-go="tasks">View task</button></div></article>
+        <article class="product-card"><div class="product-art large">🎒</div><div class="product-info"><span class="category">BAGS</span><h3>Everyday Backpack</h3><p>Practical backpack for school and travel.</p><strong>3,200 LRD</strong><button class="secondary" data-go="tasks">View task</button></div></article>
+      </div>
+    </section>
+
+    <section id="tasks" class="page">
+      <div class="section-head"><div><p class="eyebrow">DAILY SALES ACTIVITY</p><h2>Today's task</h2></div><span class="pill warning">Awaiting real sale</span></div>
+      <div class="task-detail panel">
+        <div class="product-art jumbo">🎧</div>
+        <div class="task-copy"><span class="category">PRODUCT #EM-001</span><h3>Wireless Bluetooth Headphones</h3><p>Comfortable wireless headphones with a built-in microphone. Confirm product availability and price with the administrator before accepting an order.</p><div class="price">2,500 LRD</div><label for="orderRef">Customer order/reference number</label><input id="orderRef" placeholder="Enter genuine order reference"><button class="primary" id="submitSale">Submit sale for verification</button><p class="helper" id="taskMessage">Submitting a task does not instantly create a sale or commission.</p></div>
+      </div>
+    </section>
+
+    <section id="wallet" class="page">
+      <div class="section-head"><div><p class="eyebrow">ACCOUNTING PREVIEW</p><h2>Wallet & transactions</h2></div></div>
+      <div class="notice"><strong>Demo only:</strong> This wallet is not connected to Orange Money, MTN MoMo, a bank, or a real payment processor. Do not send money to anyone using this prototype.</div>
+      <div class="wallet-card"><span>Verified commission ledger</span><strong id="walletTotal">0 LRD</strong><small>Only administrator-verified sales appear here.</small></div>
+      <div class="panel"><h3>Transaction history</h3><div id="transactions" class="empty">No verified sales yet.</div></div>
+      <div class="panel"><h3>Payment integration status</h3><p>Orange Money: <span class="pill neutral">Not connected</span></p><p>MTN MoMo: <span class="pill neutral">Not connected</span></p><p>Withdrawals: <span class="pill neutral">Disabled in prototype</span></p></div>
+    </section>
+
+    <section id="admin" class="page">
+      <div class="section-head"><div><p class="eyebrow">OWNER CONTROLS</p><h2>Admin demo</h2></div><span class="pill warning">Not secured</span></div>
+      <div class="notice">This is a visual demonstration only. It has no administrator authentication and must not be used to approve real payments or commissions.</div>
+      <div class="panel"><h3>Deposit levels</h3><div class="table-wrap"><table><thead><tr><th>Level</th><th>Minimum</th><th>Maximum</th></tr></thead><tbody id="levelsTable"></tbody></table></div></div>
+      <div class="panel"><h3>Pending sale submissions</h3><div id="pendingSales" class="empty">No submissions awaiting review.</div></div>
+      <div class="panel"><h3>Commission policy</h3><p>Commission rates must be tied to real product margins and verified completed sales. The prototype does not pay a fixed amount for clicking a product or for making a deposit.</p></div>
+    </section>
+  </main>
+
+  <footer>EarnMart Liberia · Prototype v0.1 · No real payments enabled</footer>
+  <script src="app.js"></script>
+</body>
+</html>

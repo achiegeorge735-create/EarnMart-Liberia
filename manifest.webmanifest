@@ -1,0 +1,9 @@
+{
+  "name": "EarnMart Liberia",
+  "short_name": "EarnMart",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#123b72",
+  "description": "EarnMart Liberia product marketplace prototype"
+}
