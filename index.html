@@ -81,5 +81,19 @@
 
   <footer>EarnMart Liberia · Prototype v0.1 · No real payments enabled</footer>
   <script src="app.js"></script>
+<!-- EarnMart Customer Support -->
+<div id="support-chat">
+  <button id="support-toggle" onclick="document.getElementById('support-box').style.display='block'">
+    💬 Help & Support
+  </button>
+  <div id="support-box" style="display:none;">
+    <h3>EarnMart AI Support</h3>
+    <p>Hello! How can we help you today?</p>
+    <div id="support-messages"></div>
+    <input id="support-input" placeholder="Type your question...">
+    <button onclick="alert('Your message has been received. Our support team will assist you.')">Send</button>
+    <button onclick="document.getElementById('support-box').style.display='none'">Close</button>
+  </div>
+</div>
 </body>
 </html>
