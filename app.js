@@ -17,6 +17,7 @@ function render(){
   document.querySelectorAll("[data-approve]").forEach(b=>b.addEventListener("click",()=>{const item=pending.splice(Number(b.dataset.approve),1)[0];verified.push({...item,commission:0});save();render();alert("Marked verified in local demo only. No money or commission was paid.");}));
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
 function save(){localStorage.setItem("em_pending",JSON.stringify(pending));localStorage.setItem("em_verified",JSON.stringify(verified));}
 $("#submitSale").addEventListener("click",()=>{const ref=$("#orderRef").value.trim();if(!ref){$("#taskMessage").textContent="Enter a genuine customer order reference first.";return;}if(pending.some(x=>x.ref===ref)||verified.some(x=>x.ref===ref)){ $("#taskMessage").textContent="That reference has already been submitted.";return;}pending.push({ref,submitted:new Date().toISOString()});save();render();$("#taskMessage").textContent="Submitted for administrator review. Commission is not credited until a real sale is verified.";$("#orderRef").value="";});
 render();
